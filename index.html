@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrainlyX – Your Personal Smart Study Buddy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-mark">B</span>
+          <span class="logo-text">BrainlyX</span>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu">✕</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item" data-view="new-chat">
+          <span class="nav-icon">✦</span> New Chat
+        </button>
+        <button class="nav-item active" data-view="assistant">
+          <span class="nav-icon">💬</span> Study Assistant
+        </button>
+        <button class="nav-item" data-view="flashcards">
+          <span class="nav-icon">🗂️</span> Flashcards
+        </button>
+        <button class="nav-item" data-view="history">
+          <span class="nav-icon">🕘</span> Chat History
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙️</span> Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="subject-block">
+          <label class="sidebar-label" for="subjectSelect">Subject</label>
+          <select id="subjectSelect" class="select">
+            <option value="Python Programming">Python Programming</option>
+            <option value="Java Programming">Java Programming</option>
+            <option value="Database Management System (DBMS)">Database Management System (DBMS)</option>
+            <option value="Operating Systems">Operating Systems</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="English">English</option>
+            <option value="General Knowledge" selected>General Knowledge</option>
+          </select>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <span id="themeIcon">🌙</span> <span id="themeLabel">Dark mode</span>
+        </button>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="topbar-title">
+          <h1 id="viewTitle">Study Assistant</h1>
+          <p class="topbar-sub" id="viewSubtitle">Ask anything, learn everything</p>
+        </div>
+        <div class="topbar-actions" id="topbarActions">
+          <button class="btn ghost" id="clearChatBtn" title="Clear chat">🧹 Clear</button>
+          <button class="btn ghost" id="exportBtn" title="Export chat as TXT">⬇ Export</button>
+        </div>
+      </header>
+
+      <!-- STUDY ASSISTANT VIEW -->
+      <section class="view active" id="view-assistant">
+        <div class="chat-window" id="chatWindow">
+          <div class="welcome" id="welcome">
+            <div class="welcome-badge">✦ Your Personal Smart Study Buddy</div>
+            <h2>Hi there! What shall we learn today?</h2>
+            <p>Pick a subject and a learning mode, then ask your question.</p>
+            <div class="suggestions" id="suggestions"></div>
+          </div>
+          <div class="messages" id="messages"></div>
+        </div>
+
+        <div class="mode-bar" id="modeBar">
+          <button class="mode-chip active" data-mode="ASK">ASK</button>
+          <button class="mode-chip" data-mode="EXPLAIN">EXPLAIN</button>
+          <button class="mode-chip" data-mode="SHORT_NOTES">SHORT NOTES</button>
+          <button class="mode-chip" data-mode="QUIZ">QUIZ</button>
+          <button class="mode-chip" data-mode="SUMMARIZE">SUMMARIZE</button>
+        </div>
+
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" placeholder="Type your question... (Shift+Enter for new line)" maxlength="4000"></textarea>
+          <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+      </section>
+
+      <!-- FLASHCARDS VIEW -->
+      <section class="view" id="view-flashcards">
+        <div class="panel">
+          <div class="panel-card">
+            <h3>Generate Flashcards</h3>
+            <p class="muted">Enter any academic topic and BrainlyX will create question-and-answer flashcards for you.</p>
+            <form class="flash-form" id="flashForm">
+              <input type="text" id="flashTopic" class="input" placeholder="e.g. SQL Joins, Photosynthesis, Big-O Notation" maxlength="300" />
+              <button type="submit" class="btn primary" id="flashBtn">Generate</button>
+            </form>
+          </div>
+          <div class="flashcards-grid" id="flashcardsGrid"></div>
+        </div>
+      </section>
+
+      <!-- HISTORY VIEW -->
+      <section class="view" id="view-history">
+        <div class="panel">
+          <div class="panel-card row-between">
+            <h3>Saved Conversations</h3>
+            <button class="btn danger ghost" id="clearHistoryBtn">Delete all</button>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS VIEW -->
+      <section class="view" id="view-settings">
+        <div class="panel">
+          <div class="panel-card">
+            <h3>Appearance</h3>
+            <div class="setting-row">
+              <span>Theme</span>
+              <button class="btn ghost" id="themeToggle2"><span id="themeIcon2">🌙</span> <span id="themeLabel2">Dark</span></button>
+            </div>
+          </div>
+          <div class="panel-card">
+            <h3>About</h3>
+            <p class="muted">BrainlyX is an AI-powered study assistant that helps college students understand concepts, prepare for exams and practice with quizzes and flashcards. Powered by Google Gemini.</p>
+            <p class="muted" id="aiStatus">Checking AI service status…</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "brainlyx",
+  "version": "1.0.0",
+  "description": "BrainlyX - Your Personal Smart Study Buddy, an AI-powered study assistant",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "echo 'No build step required' && exit 0"
+  },
+  "dependencies": {
+    "@google/genai": "^1.30.0",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2"
+  }
+}
