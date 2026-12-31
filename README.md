@@ -69,5 +69,32 @@ No extra setup needed: Bolt starts the server automatically using the `start` sc
 | Method | Endpoint          | Description                                              |
 | ------ | ----------------- | -------------------------------------------------------- |
 | GET    | `/api/health`     | Server status and whether the AI key is configured       |
+
+# BrainlyX – AI Study Assistant
+
+🚀 **Live Website:** https://brainlyx-vjh1.onrender.com/
+
+BrainlyX is an AI-powered study assistant designed to help students learn effectively.
+
+## Features
+- AI Study Assistant
+- Subject-based learning
+- Short Notes
+- MCQ Quiz Generation
+- Flashcards
+- Chat History
+- Dark Mode
+
+## Technologies Used
+- HTML
+- CSS
+- JavaScript
+- Node.js
+- Gemini API
+- Render
+- GitHub
+
+## Live Demo
+Visit: https://brainlyx-vjh1.onrender.com/
 | POST   | `/api/chat`       | `{ message, subject, mode, history }` → `{ reply }`      |
 | POST   | `/api/flashcards` | `{ topic }` → `{ flashcards: [{ question, answer }] }`   |
